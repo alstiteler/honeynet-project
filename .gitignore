@@ -218,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ------------------------ Honeynet project additions --------------------------------------------------------------
+# Keys and credentials: NEVER commit these
+*.pem
+*.key
+aws_credentials*
+credentials
+
+# Raw captured attacker data (share summaries instead)
+logs/raw/
+
+# Misc
+cowrie-env/
+.DS_Store
