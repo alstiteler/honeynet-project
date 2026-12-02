@@ -22,6 +22,18 @@ source cowrie-env/bin/activate
 python -m pip install --upgrade pip
 python -m pip install --upgrade -r requirements.txt
 python -m pip install -e .
+EOF
+
+# 4. Copy our custom config, fake filesystem, and bait files into place
+SRC_DIR="$(cd "$(dirname "$0")" && pwd)/cowrie-config"
+sudo cp -r "$SRC_DIR"/. /home/cowrie/cowrie/etc/
+sudo chown -R cowrie:cowrie /home/cowrie/cowrie/etc
+
+# 5. Start Cowrie (it reads the config we just copied in)
+sudo -u cowrie bash <<'EOF'
+set -e
+cd /home/cowrie/cowrie
+source cowrie-env/bin/activate
 cowrie start
 cowrie status
 EOF
