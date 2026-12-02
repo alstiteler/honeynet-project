@@ -8,10 +8,10 @@ to intentionally vulnerable fake servers so we can study their tactics.
 - Logging and analysis: Seth
 
 ## Architecture
-- **VPC:** `Honeynet-VPC`, our private network in AWS
-- **DMZ subnet** (`Honeynet-DMZ-Honeypots`): the honeypot servers
-- **Private subnet** (`Honeynet-Private-Logging`): the log collector
-- Honeypots send their logs to the collector, and are not allowed to reach anything else
+- **VPC:** `Honeynet-VPC` – Our private network in AWS (`10.0.0.0/16`).
+- **DMZ subnet:** `Honeynet-DMZ-Honeypots` (`10.0.0.0/24`) – A separate network zone for our intentionally vulnerable honeypot servers. The DMZ is designed to contain systems that may be exposed to attackers and limit their access to our other resources.
+- **Private subnet:** `Honeynet-Private-Logging` (`10.0.1.0/24`) – Where the log collector will be deployed, separate from the exposed honeypots.
+- Honeypots will forward their logs to the collector. Security groups and routing rules will restrict communication and help isolate the honeypots if compromised.
 
 ## Repo layout
 - `network/`: AWS network setup notes and scripts
