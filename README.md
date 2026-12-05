@@ -23,3 +23,19 @@ to intentionally vulnerable fake servers so we can study their tactics.
 ## Safety notes
 - All bait data (salaries, passwords) is fake. No real data is used anywhere.
 - Never commit `.pem` keys or AWS credentials. The `.gitignore` blocks common ones, but check `git status` before committing.
+
+## Log Collector Dashboard
+
+## Log Collector Dashboard
+
+The project includes a centralized Streamlit dashboard for viewing activity collected from Cowrie and OpenCanary.
+
+Dashboard features include:
+- Honeypot activity metrics.
+- Captured credential attempts.
+- Live activity feed.
+- SSH and service activity monitoring.
+
+The dashboard runs on the private AWS log collector and is accessed securely through an SSH tunnel.
+
+See [Dashboard Documentation](collector/DASHBOARD.md) for setup, startup, testing, and troubleshooting instructions.
