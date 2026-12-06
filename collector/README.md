@@ -96,7 +96,7 @@ A Streamlit dashboard runs on the collector and provides a centralized view of c
 Example tunnel command (replace the placeholders with your own values):
 
 ```bash
-ssh -i <path-to-private-key> -L 8501:127.0.0.1:8501 <user>@<collector-or-approved-access-host>
+ssh -L 8501:127.0.0.1:8501 collector
 ```
 
 Then open `http://127.0.0.1:8501` in a browser on your local machine.
@@ -116,12 +116,6 @@ See [DASHBOARD.md](DASHBOARD.md) for startup instructions, SSH tunnel access, fe
 | Item | Status |
 |---|---|
 | Cowrie log forwarding to `/var/log/honeypot/cowrie.json` | Tested successfully |
-| OpenCanary log forwarding to `/var/log/honeypot/opencanary.json` | **Not independently verified** |
+| OpenCanary log forwarding to `/var/log/honeypot/opencanary.json` | Tested successfully — December 5, 2026 |
 
-OpenCanary forwarding should not be considered working until it has been independently verified. Suggested checks once testing is done:
-
-- Confirm that rsyslog is listening on TCP port `514`.
-- Generate a test event from the OpenCanary host.
-- Confirm that the event appears in `/var/log/honeypot/opencanary.json`.
-
-Update this section with the result and date once the check is completed.
+OpenCanary forwarding was independently verified on December 5, 2026. OpenCanary events were observed in `/var/tmp/opencanary.log` on the honeypot and in `/var/log/honeypot/opencanary.json` on the private collector. The events were forwarded through rsyslog over TCP port `514`.
