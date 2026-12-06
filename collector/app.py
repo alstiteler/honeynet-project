@@ -358,8 +358,8 @@ def dashboard():
         a, b = st.columns(2)
         a.metric("Requests", len(hw))
         b.metric("Unique IPs", hw["src_ip"].nunique())
-        table(h, ["time", "src_ip", "method", "path", "details", "dst_port"],
-              ["Time", "Source IP", "Method", "Path", "Details", "Dest port"], prev, 100)
+        table(h, ["time", "src_ip", "username", "pw_show", "method", "path", "details", "dst_port"],
+              ["Time", "Source IP", "Username", "Attempted password", "Method", "Path", "Details", "Dest port"], prev, 100)
         f = df[df["service"] == "ftp"]
         fw = df_all[df_all["service"] == "ftp"]
         st.subheader("OpenCanary FTP · :21")
