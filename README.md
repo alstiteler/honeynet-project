@@ -28,8 +28,6 @@ to intentionally vulnerable fake servers so we can study their tactics.
 
 ## Log Collector Dashboard
 
-## Log Collector Dashboard
-
 The project includes a centralized Streamlit dashboard for viewing activity collected from Cowrie and OpenCanary.
 
 Dashboard features include:
